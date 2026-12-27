@@ -24,37 +24,18 @@
 
 ## Architecture
 
-```text
-┌──────────────────────────────┐
-│       AI Coding Agent        │
-└──────────────┬───────────────┘
-               │ loads metadata & entry rules
-               ▼
-┌──────────────────────────────┐     ┌──────────────────────────────┐
-│     agents/openai.yaml       │────▶│           SKILL.md           │
-│     (Discovery Metadata)     │     │ (Core Rules & Task Routing)  │
-└──────────────────────────────┘     └──────────────┬───────────────┘
-                                                    │ reads only relevant topics
-                                                    ▼
-                                     ┌──────────────────────────────┐
-                                     │         references/          │
-                                     │  - addin-framework.md        │
-                                     │  - elements-model-selection  │
-                                     │  - interactive-tools.md      │
-                                     │  - ec-itemtype.md            │
-                                     │  - winforms-ui.md            │
-                                     │  - wpf-ui.md                 │
-                                     │  - course-code-snippets.md   │
-                                     └──────────────┬───────────────┘
-                                                    │ guides code edits
-                                                    ▼
-┌──────────────────────────────┐     ┌──────────────────────────────┐
-│    Target MicroStation       │◀────│           scripts/           │
-│    C# Addin Project          │     │  - check_microstation_       │
-│    (.csproj / .cs / .xaml)   │     │    references.py             │
-└──────────────────────────────┘     │  - check_winforms_rules.py   │
-                                     │  - check_wpf_rules.py        │
-                                     └──────────────────────────────┘
+```mermaid
+flowchart TB
+    AI["AI coding agent"]
+    Skill["SKILL.md: rules and routing"]
+    Refs["Bentley API references"]
+    Code["MicroStation C# Add-In"]
+    Check["Static validation scripts"]
+    AI --> Skill
+    Skill --> Refs
+    Refs --> Code
+    Skill --> Check
+    Check --> Code
 ```
 
 ## Quick Install

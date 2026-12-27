@@ -24,37 +24,18 @@
 
 ## 架构概览
 
-```text
-┌──────────────────────────────┐
-│       AI Coding Agent        │
-└──────────────┬───────────────┘
-               │ 读取元数据与主入口规则
-               ▼
-┌──────────────────────────────┐     ┌──────────────────────────────┐
-│     agents/openai.yaml       │────▶│           SKILL.md           │
-│     (Discovery Metadata)     │     │ (Core Rules & Task Routing)  │
-└──────────────────────────────┘     └──────────────┬───────────────┘
-                                                    │ 按任务按需加载主题文档
-                                                    ▼
-                                     ┌──────────────────────────────┐
-                                     │         references/          │
-                                     │  - addin-framework.md        │
-                                     │  - elements-model-selection  │
-                                     │  - interactive-tools.md      │
-                                     │  - ec-itemtype.md            │
-                                     │  - winforms-ui.md            │
-                                     │  - wpf-ui.md                 │
-                                     │  - course-code-snippets.md   │
-                                     └──────────────┬───────────────┘
-                                                    │ 指导代码编写与修改
-                                                    ▼
-┌──────────────────────────────┐     ┌──────────────────────────────┐
-│    Target MicroStation       │◀────│           scripts/           │
-│    C# Addin Project          │     │  - check_microstation_       │
-│    (.csproj / .cs / .xaml)   │     │    references.py             │
-└──────────────────────────────┘     │  - check_winforms_rules.py   │
-                                     │  - check_wpf_rules.py        │
-                                     └──────────────────────────────┘
+```mermaid
+flowchart TB
+    AI["AI 编码 Agent"]
+    Skill["SKILL.md：规则与路由"]
+    Refs["Bentley API 参考"]
+    Code["MicroStation C# 插件"]
+    Check["静态检查脚本"]
+    AI --> Skill
+    Skill --> Refs
+    Refs --> Code
+    Skill --> Check
+    Check --> Code
 ```
 
 ## 快速安装
