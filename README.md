@@ -1,6 +1,6 @@
 ﻿<h1 align="center">microstation-addin-skill</h1>
 
-<p align="center">Reusable AI coding skill for MicroStation CONNECT Edition C# Addin development, combining on-demand Bentley .NET API references with static validation scripts.</p>
+<p align="center"><b>Guide AI coding agents to develop MicroStation CONNECT C# Add-Ins with Bentley .NET API references, engineering rules and static validation.</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>

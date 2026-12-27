@@ -1,6 +1,6 @@
 <h1 align="center">microstation-addin-skill</h1>
 
-<p align="center">面向 MicroStation CONNECT Edition C# Addin 开发的可复用 AI 编程 Skill，结合按需加载的 Bentley .NET API 参考文档与本地静态校验脚本。</p>
+<p align="center"><b>让 AI 更可靠地编写 MicroStation C# 插件：按需查 Bentley .NET API、遵循工程规则、用静态校验发现常见错误。</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>
