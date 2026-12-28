@@ -63,9 +63,11 @@ python scripts/check_winforms_rules.py <project-or-solution-dir>
 python scripts/check_wpf_rules.py <project-or-solution-dir>
 ```
 
-脚本退出码含义：`0` 表示全部规则通过；`1` 表示存在违规项并逐条输出文件路径与原因；`2` 表示目标路径不存在或未找到 `.csproj` 文件。
+脚本退出码含义：`0` 表示全部规则通过；`1` 表示存在违规项并逐条输出文件路径与原因；`2` 表示检查未完成（路径不合法、找不到工程、链接或重解析路径、非普通文件、单个源码超过16 MiB或读取失败）。请仅扫描明确指定的本地工程，不扫描整个盘符、用户目录或网络共享。检查器不会执行工程命令或加载DLL。
 
 ## 校验命令
+
+本仓库检查脚本的回归测试：`python -m unittest discover -s tests -v`，使用临时模拟工程，不启动 MicroStation；仍需真实 SDK 和本机 DGN 副本验证 C# 示例。
 
 以下脚本位于 `scripts/` 目录，均仅使用 Python 3 标准库。它们用于开发期辅助校验，不能替代真实 MicroStation SDK 编译与宿主环境运行测试。
 
@@ -79,9 +81,9 @@ python scripts/check_wpf_rules.py <project-or-solution-dir>
 
 [`SKILL.md`](./SKILL.md) 定义的推荐工作流程如下：
 
-1. 修改前先核查现有工程：`.csproj` 目标框架、Bentley DLL 引用、输出路径（`Mdlapps`）、嵌入资源 `CommandTable.xml`、Addin 入口类与 `Commands.xml` 映射。
+1. 修改前先核查现有工程：`.csproj` 目标框架、Bentley DLL 引用、用户可写的构建输出路径、嵌入资源 `CommandTable.xml`、Addin 入口类与 `Commands.xml` 映射。
 2. 仅按当前任务需要加载 `references/` 下的对应主题文档，避免一次性全量读取。
-3. 除非目标项目另有约定，否则默认遵循教程基线：MicroStation CONNECT Edition（U16 时代）、`.NET Framework 4.6.2`、`$(MS)` 相对 `HintPath` 引用、使用 `mdl load <assembly-name>` 手动加载或通过 `MS_DGNAPPS` 自动加载。
+3. 除非目标项目另有约定，否则默认遵循教程基线：MicroStation CONNECT Edition（U16 时代）、`.NET Framework 4.6.2`、`$(MS)` 相对 `HintPath` 引用、普通用户权限手动加载可信 DLL（`mdl load <assembly-name>`）；经单独授权后再通过 `MS_DGNAPPS` 自动加载。
 4. 保守适配已有工程模式：保持 `Session.Instance.GetActiveDgnModel()`、`AddToModel()`、`ReplaceInModel(original)`、`DeleteFromModel()`、`using` 包裹 `ElementCopyContext` 以及必要的 `null` 检查。
 5. 运行对应的静态检查脚本后，使用目标 MicroStation 环境的真实程序集编译并在软件内验证交互行为。
 
@@ -125,3 +127,7 @@ Bentley.EC.Persistence
 ## 免责声明
 
 本仓库为独立开发者资源，并非 Bentley Systems 官方项目。Bentley、MicroStation 及相关产品名称和商标归其各自权利人所有。
+
+## 许可证
+
+仓库原创代码和文档采用 [MIT 许可证](./LICENSE)。第三方材料、厂商 SDK 与商标仍遵循各自的授权条款。
